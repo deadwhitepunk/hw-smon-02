@@ -15,6 +15,7 @@
 1. Прикрепите в файл README.md скриншот авторизации в админке.
 2. Приложите в файл README.md текст использованных команд в GitHub.
 Выполненные команды:
+```sh
     1.  sudo apt install postgresql
     2.  wget https://repo.zabbix.com/zabbix/7.4/release/debian/pool/main/z/zabbix-release/zabbix-release_latest_7.4+debian12_all.deb
     3.  dpkg -i zabbix-release_latest_7.4+debian12_all.deb
@@ -22,13 +23,14 @@
     5.  apt install zabbix-server-pgsql zabbix-frontend-php php8.2-pgsql zabbix-apache-conf zabbix-sql-scripts zabbix-agent
     6.  systemctl reload apache2
     7.  sudo -u postgres createuser --pwprompt zabbix
-    8.  sudo -u postgres createdb -O zabbix zabbix
+    8.  sudo -u postgres createdb -o zabbix zabbix
     9.  zcat /usr/share/zabbix/sql-scripts/postgresql/server.sql.gz | sudo -u zabbix psql zabbix
     10.  sudo nano /etc/zabbix/zabbix_server.conf
     11.  systemctl restart zabbix-server zabbix-agent apache2
     12.  sudo systemctl restart zabbix-server zabbix-agent apache2
     13.  sudo systemctl enable zabbix-server zabbix-agent apache2
-    
+```
+
 Административная панель Zabbix-Server:
 
 ![Админка zabbix-server](https://github.com/deadwhitepunk/hw-smon-02/blob/main/img/image_main_dashboard.png)
@@ -68,6 +70,7 @@ Latest data zabbix-server:
 ![Latest data zabbix-server](https://github.com/deadwhitepunk/hw-smon-02/blob/main/img/image_latestdata_zabbixserver.png)
 
 Команды для установки zabbix-agent для Ubuntu 24.04:
+```sh
     1.  wget https://repo.zabbix.com/zabbix/7.4/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.4+ubuntu24.04_all.deb
     2.  dpkg -i zabbix-release_latest_7.4+ubuntu24.04_all.deb
     3.  apt update
@@ -78,6 +81,7 @@ Latest data zabbix-server:
     8.  cd ..
     9.  nano /etc/zabbix/zabbix_agentd.conf 
    10.  systemctl restart zabbix-agent
+```
 
 Редачим настройки zabbix-agent.conf
 
